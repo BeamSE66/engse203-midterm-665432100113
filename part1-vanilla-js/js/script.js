@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // --- API Functions ---
     async function searchDrinks(keyword) {
+      localStorage.setItem('lastSearchTerm', keyword); // <-- เพิ่มบรรทัดนี้
         showView(resultsContainer);
         resultsGrid.innerHTML = '<p class="status-message">Searching for cocktails...</p>';
         try {
