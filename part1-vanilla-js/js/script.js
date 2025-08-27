@@ -177,3 +177,17 @@ document.addEventListener('DOMContentLoaded', () => {
         viewToShow.classList.remove('hidden');
     }
 });
+function debounce(func, delay) {
+  let timeoutId;
+  return function(...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delay);
+  };
+}
+
+const debouncedSearch = debounce(searchDrinks, 500);
+searchInput.addEventListener('input', (e) => {
+    if (e.target.value.trim().length > 0) {
+        debouncedSearch(e.target.value.trim());
+    }
+});
